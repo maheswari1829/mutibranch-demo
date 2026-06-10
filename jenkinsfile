@@ -1,22 +1,23 @@
 pipeline {
- agent any
- stages {
-    stage ('build') {
-       steps {
-          echo ' building main branch'
-       }
-    }
-  stage('Test') {
+    agent any
+
+    stages {
+        stage('Build') {
             steps {
-                echo 'Testing Main Branch'
+                echo 'Building Dev Branch'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Testing Dev Branch'
             }
         }
 
         stage('Deploy') {
             steps {
-                echo 'Deploying Main Branch to Production'
+                echo 'Deploying Dev Branch to Development'
             }
         }
     }
 }
-EOF 
